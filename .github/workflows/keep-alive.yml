@@ -15,21 +15,21 @@ jobs:
           # Array of your app URLs
           apps=(
             "https://personal-finance-dashboard-99fccx5jkvafnkahyrzd9h.streamlit.app/"
-            "https://code-vulnerability-scanner-a6zkbta3hosx4esx7rzur7.streamlit.app/"
-            "https://traffic-congestion-predictor-6vrwryzy5z4jvmtfqt7jex.streamlit.app/"
-            "https://house-price-predictor-sedbgqkqozxhcly6y35mcn.streamlit.app/"
+            "https://code-vulnerability-scanner-a6zkbta3hosx4esxZrzur7.streamlit.app/"
+            "https://traffic-congestion-predictor-6vrwryzy5z4jvmtfgt7jex.streamlit.app/"
+            "https://house-price-predictor-sedbgqkgozxhcly6y35mcn.streamlit.app/"
           )
           
-          # Counter for tracking
           count=1
           failed=0
           
           # Ping each app
           for app in "${apps[@]}"; do
             echo "Pinging App $count: $app"
-            response=$(curl -s -o /dev/null -w "%{http_code}" "$app")
+            response=$(curl -L -s -o /dev/null -w "%{http_code}" "$app")
             
-            if [ $response -eq 200 ]; then
+            # Accept 200-399 status codes (success and redirects)
+            if [ $response -ge 200 ] && [ $response -lt 400 ]; then
               echo "✅ App $count is alive (Status: $response)"
             else
               echo "⚠️ App $count returned status: $response"
